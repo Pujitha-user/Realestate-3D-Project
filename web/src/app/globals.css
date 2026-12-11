@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #28231f;
+  --sand: #f7f2e9;
+  --brass: #b89a66;
+  --blush: #d7c19a;
+  --sage: #999488;
+  --terracotta: #72594b;
+  --bg: var(--sand);
+  --fg: var(--teal);
+  --panel: rgb(255 252 246 / 80%);
+  --accent: var(--brass);
+  --accent-glow: rgb(184 154 102 / 28%);
+  --sky-top: #f7f2e9;
+  --sky-bottom: #d7cbb8;
+}
+
+:root[data-theme="day"] {
+  --bg: var(--sand);
+  --fg: var(--teal);
+  --panel: rgb(255 252 246 / 80%);
+  --accent: #aa8953;
+  --accent-glow: rgb(170 137 83 / 25%);
+  --sky-top: #f7f2e9;
+  --sky-bottom: #d7cbb8;
+}
+
+:root[data-theme="sunset"] {
+  --bg: #585b52;
+  --fg: #f7f2e9;
+  --panel: rgb(34 37 32 / 60%);
+  --accent: #d7c19a;
+  --accent-glow: rgb(215 193 154 / 30%);
+  --sky-top: #c9c4b4;
+  --sky-bottom: #71756b;
+}
+
+:root[data-theme="night"] {
+  --bg: #191816;
+  --fg: #f4eee3;
+  --panel: rgb(20 19 17 / 82%);
+  --accent: #c5a873;
+  --accent-glow: rgb(197 168 115 / 36%);
+  --sky-top: #2b2924;
+  --sky-bottom: #11100f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-panel: var(--panel);
+  --color-accent: var(--accent);
+  --color-teal: var(--teal);
+  --color-sand: var(--sand);
+  --color-brass: var(--brass);
+  --color-blush: var(--blush);
+  --color-sage: var(--sage);
+  --color-terracotta: var(--terracotta);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-dm-sans), sans-serif;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-panel {
+  border: 1px solid rgb(255 248 234 / 25%);
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.film-grain {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  inset: 0;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+.scene-wash {
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+  transition: background 300ms ease;
+}
+
+.display-heading {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
